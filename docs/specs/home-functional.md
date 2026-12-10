@@ -36,7 +36,7 @@ Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW
 
 ## From sign-in to the work, in one step
 
-Figure 4 draws Home as the hub: every part of Web Warranty is one click away. Login notices from module 12 pop up first. Figure 3 draws a brand choice for a Research Products portal p.7; there is no such step, because Web Warranty is one site on rpfilter.com with no brand on it (AprilAire, 2026-12-10).
+Figure 4 draws Home as the hub: every part of Web Warranty is one click away. Login notices from module 12 pop up first. Figure 3 draws a brand choice for a Research Products portal p.7; there is no such step, because Web Warranty is one site at warranty.researchproducts.com with no brand on it (AprilAire, 2026-12-10).
 
 ![Diagram](home-functional-diagram-1.png)
 
@@ -225,7 +225,7 @@ The top of Figure 5 stays on every page, not only on Home.
 
 Site name
 
-One look for every user: the Web Warranty name on rpfilter.com, no brand logo and no brand switch (AprilAire, 2026-12-10).
+One look for every user: the Web Warranty name, no brand logo and no brand switch (AprilAire, 2026-12-10).
 
 Notices
 

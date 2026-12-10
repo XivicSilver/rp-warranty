@@ -4,7 +4,7 @@ Web Warranty 2.0 · sign-in and registration · technical
 
 # Sign-in and registration: how it is built
 
-**Customers** have their own Web Warranty account: the e-mail is the user name, and Web Warranty stores the password (as an Argon2id hash), the 2-step settings and every one-time token in its own database. No customer is in Okta. They use only Web Warranty pages and receive only Web Warranty e-mails. **Employees** sign in with single sign-on through the company Okta. The app is a React front end with one REST API (Symfony) behind `/api` on one site on rpfilter.com, with no brand on the site. Customer accounts, Okta for employees and the single site were decided by AprilAire on 2026-12-10. This page is the technical companion to [Warranty 2.0 Sign-in & Register](sign-in-functional.md).
+**Customers** have their own Web Warranty account: the e-mail is the user name, and Web Warranty stores the password (as an Argon2id hash), the 2-step settings and every one-time token in its own database. No customer is in Okta. They use only Web Warranty pages and receive only Web Warranty e-mails. **Employees** sign in with single sign-on through the company Okta. The app is a React front end with one REST API (Symfony) behind `/api` on one site at warranty.researchproducts.com, with no brand on the site. Customer accounts, Okta for employees and the single site were decided by AprilAire on 2026-12-10. This page is the technical companion to [Warranty 2.0 Sign-in & Register](sign-in-functional.md).
 
 Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · API paths as in the Engineering Starter Plan (`/api/v1`) · Prepared 2026-11-24 · updated 2026-12-10 · Draft, local
 
@@ -15,13 +15,13 @@ Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · AP
 | # | Decision | Status |
 | --- | --- | --- |
 | D1 | Customer accounts live in Web Warranty: user name = e-mail, password stored only as an Argon2id hash, 2-step settings and one-time tokens, all in the Web Warranty database (PostgreSQL). No customer is in Okta; §3.1.1 p.6 now applies to employees only. | AprilAire 2026-12-10 |
-| D2 | Customers see only Web Warranty pages, on the one site on rpfilter.com. There is no brand on the site. | AprilAire 2026-12-10 |
+| D2 | Customers see only Web Warranty pages, on the one site at warranty.researchproducts.com. There is no brand on the site. | AprilAire 2026-12-10 |
 | D3 | Web Warranty sends every customer e-mail (activation, reset, 2-step code, e-mail change) through its own mail service (Symfony Mailer with Amazon SES), from one sender. | AprilAire 2026-12-10 |
-| D4 | Web Warranty creates, hashes, checks and expires the 2-step e-mail code; an authenticator app uses a TOTP secret that Web Warranty stores encrypted. The 2-step rule itself is unchanged: optional for customers, required for Business Customer Administrators, e-mail code or authenticator app ([Q-68](open-questions.md#Q-68), pending Mike's confirmation). | AprilAire 2026-12-10 rule: Pending AprilAire |
+| D4 | Web Warranty creates, hashes, checks and expires the 2-step e-mail code. 2-step is optional for every customer, Business Customer Administrators included, and works by e-mail code only ([Q-68](open-questions.md#Q-68)). | Decided 2026-12-10 |
 | D5 | Customer sign-in and 2-step are our own React forms posting to the API. `POST /api/v1/auth/login` checks the password (Symfony Security with login throttling), then starts the session or, with 2-step on, a pending sign-in that `POST /api/v1/auth/code` completes (scheb/2fa-bundle, with a small provider of ours that stores only the code's hash). The password reaches our API, so it is kept out of every store and log (section 10). | AprilAire 2026-12-10 |
 | D6 | The account becomes active when the customer sets the password. Until then the profile is pending and cannot sign in. | Proposed |
 | D7 | After 10 failed sign-ins Web Warranty locks the account; it unlocks itself after 30 minutes. No unlock e-mail. | Proposed |
-| D8 | Nothing secret is stored in clear: passwords as Argon2id hashes, codes and one-time tokens as hashes, TOTP secrets encrypted. None of them is ever logged. | Proposed |
+| D8 | Nothing secret is stored in clear: passwords as Argon2id hashes, codes and one-time tokens as hashes. None of them is ever logged. | Proposed |
 | D9 | Employees sign in through the company Okta with single sign-on (OpenID Connect code flow with PKCE, run on the server); they see the company sign-in page. AprilAire confirmed Okta ([Q-78](open-questions.md#Q-78)). | AprilAire 2026-12-10 |
 | D10 | The Web Warranty app in the company Okta is assigned to every employee of the three domains. | Decided 2026-11-24 |
 | D11 | Employee registration is the first sign-in plus a short profile page; no confirmation e-mail and no password. | Decided 2026-11-24 |
@@ -37,7 +37,7 @@ Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · AP
 
 ## React in front, one REST API behind /api on one site
 
-One site on rpfilter.com serves the React app and the API under the same address: `warranty.rpfilter.com/` for pages and `warranty.rpfilter.com/api` for the API (exact address on rpfilter.com to be set). There are no brand addresses (AprilAire, 2026-12-10). A reverse proxy sends each path to the right place, so for the browser everything is one origin: no CORS, and the session cookie reaches the API on its own. The API runs in a private network and can only be reached through the proxy.
+One site, warranty.researchproducts.com, serves the React app and the API under the same address: `warranty.researchproducts.com/` for pages and `warranty.researchproducts.com/api` for the API. There are no brand addresses (AprilAire, 2026-12-10). A reverse proxy sends each path to the right place, so for the browser everything is one origin: no CORS, and the session cookie reaches the API on its own. The API runs in a private network and can only be reached through the proxy.
 
 ![Diagram](sign-in-diagram-1.png)
 
@@ -45,11 +45,11 @@ One site on rpfilter.com serves the React app and the API under the same address
 
 | Part | Setting |
 | --- | --- |
-| Address | One site on rpfilter.com: `warranty.rpfilter.com` (exact address on rpfilter.com to be set). No brand addresses or brand portals (AprilAire, 2026-12-10). The WW 1.0 address answers with a 301 redirect to it. |
+| Address | One site: `warranty.researchproducts.com`. No brand addresses or brand portals (AprilAire, 2026-12-10). The WW 1.0 address answers with a 301 redirect to it. |
 | Routing | `/api/*` goes to the API; every other path to the React build, with `index.html` as fallback for app routes. The `/api` prefix is either kept or stripped, the same way in the proxy and the API. |
 | Where the API runs | Anywhere the proxy can reach: same host, another server, containers. Private network, no public address. |
 | Headers from the proxy | `X-Forwarded-For` gives the client IP (used by login throttling, limits and audit); `X-Forwarded-Proto` the scheme. Trusted only when they come from the proxy (Symfony `trusted_proxies`). Links in e-mails are built from the configured site address, never from the `Host` header. |
-| Okta address | Employee callback `https://warranty.rpfilter.com/api/v1/auth/callback`, registered in the company Okta. Customers never reach Okta. |
+| Okta address | Employee callback `https://warranty.researchproducts.com/api/v1/auth/callback`, registered in the company Okta. Customers never reach Okta. |
 | Development | The React dev server proxies `/api` to the local API: the same single-origin model, no CORS. |
 
 <a id="one-site"></a>
@@ -57,7 +57,7 @@ One site on rpfilter.com serves the React app and the API under the same address
 
 | Part | Rule | Status |
 | --- | --- | --- |
-| The site | One site on rpfilter.com, with one look, one e-mail sender and one support contact (800-334-6011 and one support e-mail, still to be named, [Q-71](open-questions.md#Q-71)). Replaces §3.2.4 p.7 and its brand addresses ([Q-75](open-questions.md#Q-75)). | AprilAire 2026-12-10 |
+| The site | One site at warranty.researchproducts.com, with one look, one e-mail sender and one support contact (800-334-6011 and one support e-mail, still to be named, [Q-71](open-questions.md#Q-71)). Replaces §3.2.4 p.7 and its brand addresses ([Q-75](open-questions.md#Q-75)). | AprilAire 2026-12-10 |
 | No brand choice | No brand picker, no brand asked at or after sign-in (Fig. 3 p.7), nothing about brands in the session, no hand-over between addresses ([Q-09](open-questions.md#Q-09), [Q-76](open-questions.md#Q-76)). | AprilAire 2026-12-10 |
 | Who sees what | Only the access group and the customer numbers decide which claims and authorizations a user sees; §9 and §6 never filter by brand ([Q-74](open-questions.md#Q-74)). One account per person ([Q-77](open-questions.md#Q-77)). | AprilAire 2026-12-07 |
 | Claim line brand (§7.2.9.17) p.74–75 | Brand dropdown on the claim line (§7.2.9.17); AprilAire said this is the only place a brand may appear (2026-12-10). Whether it is shown is still to confirm ([Q-79](open-questions.md#Q-79)). Proposed: prefilled from the product line's brand (§13.4.1.1, §13.5.1.1), and the Product Line and Model lists filtered by the chosen brand. The brand is stored on each line, so one claim can hold several brands. | AprilAire 2026-12-10 behaviour: Proposed |
@@ -108,7 +108,7 @@ A new customer clicks Register on the site.
    Creates an activation token (256-bit random, SHA-256 stored, 72 h) and cancels any earlier one.
 7. MAIL
 
-   Sends "Activate your account" with `https://warranty.rpfilter.com/activate?t=…` (§5.1.2.8).
+   Sends "Activate your account" with `https://warranty.researchproducts.com/activate?t=…` (§5.1.2.8).
 8. USER
 
    Sees "Check your e-mail", with "send again" (new token, at most 3 per hour).
@@ -139,7 +139,7 @@ The customer opens the activation link.
    Stores the Argon2id hash, sets the profile active and the access group from the customer type (§5.1.2.10–11) p.55, marks the token used, writes the audit entry.
 6. WW
 
-   Starts the session at once (TO-4). A Business Customer Administrator is first asked to set up 2-step (F4), since it is required for that group (Q-68).
+   Starts the session at once (TO-4).
 
 **Web Warranty sends nothing** at this step. The password passes once through our API and only its hash is kept; it is never logged.
 
@@ -164,7 +164,7 @@ Any later visit.
    2-step off: starts the session with a new ID and returns the CSRF token. 2-step on: opens a pending sign-in in a new session (10 minutes) and asks for the code.
 5. MAIL
 
-   2-step by e-mail: sends "Your sign-in code" (6 digits, valid 10 minutes). With an authenticator app nothing is sent.
+   2-step on: sends "Your sign-in code" (6 digits, valid 10 minutes).
 6. USER
 
    Types the code; React posts it to `POST /api/v1/auth/code`.
@@ -179,25 +179,25 @@ F4
 
 ### Turn on 2-step (§3.1.3)
 
-From My account; required for BCA (proposed, Q-68).
+From My account; optional for every customer (Q-68).
 
 1. USER
 
    Chooses 2-step in My account and enters the password again if the last sign-in is older than 15 minutes.
 2. WW
 
-   E-mail code: sends a code to confirm the address. Authenticator app: creates a TOTP secret and shows its QR code on our page.
+   Sends a code by e-mail to confirm the address.
 3. USER
 
-   Types the code from the e-mail or the app.
+   Types the code from the e-mail.
 4. DB
 
-   Turns 2-step on (the TOTP secret stored encrypted); starts a new session ID.
+   Turns 2-step on; starts a new session ID.
 5. MAIL
 
    Sends "2-step turned on".
 
-**Turning it off** needs the password and a code and deletes the factors; a BCA cannot turn it off. A manager or RP Admin can reset it.
+**Turning it off** needs the password and a code. A manager or RP Admin can reset it.
 
 <a id="F5"></a>
 F5
@@ -214,7 +214,7 @@ F5
    Always answers "If this address has an account, we sent a link". Only for an active profile: reset token (256-bit, hash stored, 60 min), earlier ones cancelled.
 3. MAIL
 
-   Sends "Reset your password" with `https://warranty.rpfilter.com/reset?t=…`.
+   Sends "Reset your password" with `https://warranty.researchproducts.com/reset?t=…`.
 4. USER
 
    Opens the link and enters a new password on our page.
@@ -253,8 +253,8 @@ Employees are recognised by their e-mail domain and sent to the company Okta (co
 | Setting | Value | Status |
 | --- | --- | --- |
 | App | OIDC web app "Web Warranty", grant authorization code, PKCE required, client authentication `private_key_jwt` (we send the public key), scopes `openid profile email`. The org authorization server is enough: Web Warranty needs only the ID token. | Proposed |
-| Redirect addresses | `https://warranty.rpfilter.com/api/v1/auth/callback`, plus the test addresses. No sign-out redirect: sign-out ends only our session. | Proposed |
-| Dashboard tile | Initiate login address `https://warranty.rpfilter.com/api/v1/auth/start`, so the tile starts a normal sign-in. | Proposed |
+| Redirect addresses | `https://warranty.researchproducts.com/api/v1/auth/callback`, plus the test addresses. No sign-out redirect: sign-out ends only our session. | Proposed |
+| Dashboard tile | Initiate login address `https://warranty.researchproducts.com/api/v1/auth/start`, so the tile starts a normal sign-in. | Proposed |
 | Tenant | The company Okta, confirmed by AprilAire ([Q-78](open-questions.md#Q-78)). We assumed `aprilaire.okta.com` for all three domains; AprilAire IT gives the issuer per environment. | AprilAire 2026-12-10 |
 | Who is assigned | Every employee of aprilaire.com, researchproducts.com and rpfilter.com (§5.1.1.1) p.52. Being assigned only lets a person in; what they can do comes from their access group. | Decided 2026-11-24 |
 | Sign-in rules | Company password and MFA. How often MFA is asked again follows the company rule; proposed at most once per working day for this app. | Company rule |
@@ -468,12 +468,12 @@ Okta signs in employees only; customers are signed in by the API itself, against
 | --- | --- | --- |
 | Identity | User name = e-mail, name, phone, customer type, customer number(s), business or street address, receipt (§5.1.2.13–14) p.55 | Issuer + Okta user ID; name and e-mail refreshed from the company Okta at each sign-in; phone and responsibility in Web Warranty |
 | Password | Argon2id hash, plus the last 4 hashes for the reuse rule (§3.1.2) p.6 | None in Web Warranty: the company password is in the company Okta, owned by IT |
-| Second step | 2-step on or off; TOTP secret encrypted; e-mail codes as hashes, 10 minutes | Company MFA in Okta |
+| Second step | 2-step on or off; e-mail codes as hashes, 10 minutes | Company MFA in Okta |
 | Status | Pending, active or inactive; failed-attempt count and locked-until; access group; `sessionVersion` | Active or inactive; access group; pending approval request; `sessionVersion` |
 | One-time tokens | Activation and reset: SHA-256 hash, expiry, used-at | – |
 | Sessions and audit | Server-side sessions in PostgreSQL; audit log 12 months (proposed) |   |
 
-No password, code or token is stored in clear or written to a log: passwords as Argon2id hashes, codes and one-time tokens as hashes, TOTP secrets encrypted (D8).
+No password, code or token is stored in clear or written to a log: passwords as Argon2id hashes, codes and one-time tokens as hashes (D8).
 
 8 · E-mails
 
@@ -503,7 +503,7 @@ Customers are not in Okta (AprilAire, 2026-12-10), so the rules §3.1.2–3.1.3 
 | Password policy | At least 8 characters, 1 uppercase, 1 lowercase, 1 symbol or 1 number (applied as written, now that we check it ourselves), the last 4 passwords not reused, no expiry (§3.1.2) p.6. Also refused: common or leaked passwords, and the e-mail or name inside the password (our reading). | Spec + our reading |
 | Hashing | Argon2id (Symfony's sodium hasher); a hash made with older settings is renewed at the next sign-in. | AprilAire 2026-12-10 |
 | Lockout | 10 failed attempts lock the account; it unlocks itself after 30 minutes (D7). Symfony login throttling also limits attempts per IP. The lockout is never revealed: the same message as a wrong password. | Proposed |
-| Second step | E-mail code (6 digits, valid 10 minutes, used once, at most 5 tries, only its hash stored) or authenticator app (TOTP, RFC 6238, Google or Microsoft Authenticator). No SMS or voice. Optional for customers, required for every BCA ([Q-68](open-questions.md#Q-68), pending Mike). | Proposed |
+| Second step | E-mail code (6 digits, valid 10 minutes, used once, at most 5 tries, only its hash stored). No SMS, voice or authenticator app. Optional for every customer, BCA included ([Q-68](open-questions.md#Q-68)). | Proposed |
 | Self-service | Accounts are created only through registration (F1) or by a manager (§5.3.7); passwords are set only through activation (F2) or reset (F5); unlock is automatic. | Proposed |
 | Notifications | Web Warranty sends "password changed", "2-step turned on / off" and "e-mail address changed" itself. | AprilAire 2026-12-10 |
 | Staff access | Nobody can read a password or a code; RP Admin and managers can only start a reset or remove 2-step. | Proposed |
@@ -526,7 +526,7 @@ Customer passwords are checked by our own server (D1, D5), so the first rows are
 | Sensitive actions | Password again (and 2-step if on) when the last sign-in is older than 15 min, before changing the password, turning 2-step off, or managing users. |
 | CSRF, framing, scripts | Anti-CSRF token on every form; `frame-ancestors 'none'`; Content Security Policy limited to our domains and the CAPTCHA provider; `Cache-Control: no-store` on account pages. |
 | Phishing | E-mails only from the agreed sender domain with SPF, DKIM and DMARC (quarantine or reject); links only to the site; no attachments. |
-| Keys and secrets | Okta client key (employees), the key that encrypts TOTP secrets, e-mail service and CAPTCHA secrets in a secret vault, separate per environment, rotated yearly or at once after a leak or staff change. |
+| Keys and secrets | Okta client key (employees), e-mail service and CAPTCHA secrets in a secret vault, separate per environment, rotated yearly or at once after a leak or staff change. |
 | Audit | Register, activate, sign-in success and failure (time, IP, browser), lockout, reset requested and done, password changed, 2-step changes, manager actions. Kept 12 months. Never logged: passwords, codes, tokens, cookies. |
 | Okta unavailable | Only employee sign-in is affected: it shows "temporarily unavailable, try again shortly". Customer sign-in and registration do not depend on Okta. |
 | Employees: issuer tied to the door | An employee-domain e-mail is accepted only in a token from the company Okta; the customer registration form refuses employee domains. Internal access groups can be held only by company Okta identities. |
@@ -558,11 +558,11 @@ Proposed: M3, then M2 for those who have not signed in after a set period. With 
 | --- | --- | --- |
 | §3.1.1 p.6 | Okta manages access | Employees: company Okta (D9, [Q-78](open-questions.md#Q-78)). Customers: Web Warranty accounts (D1, AprilAire 2026-12-10) |
 | §3.1.2 p.6 | Okta default password policy | The same rules, checked by Web Warranty (section 9); "1 symbol or 1 number" applied as written |
-| §3.1.3 p.6 | Ability to turn on 2-factor | F4, Web Warranty 2-step (e-mail code or authenticator app) |
+| §3.1.3 p.6 | Ability to turn on 2-factor | F4, Web Warranty 2-step (e-mail code) |
 | §3.2.1.1 p.7 | Use Okta for login | Employees: company Okta (E1–E2). Customers: F3, password checked by Web Warranty (AprilAire, 2026-12-10) |
 | §3.2.2.1 p.7 | Use Okta for reset password | Customers: F5, done by Web Warranty (AprilAire, 2026-12-10). Employees: company IT |
 | §3.2.3.1 p.7 | Register opens the §5.1.2 form | F1 |
-| §3.2.4 p.7 | Landing page address and brand addresses | One site on rpfilter.com; no brand addresses (AprilAire, 2026-12-10, [Q-75](open-questions.md#Q-75)) |
+| §3.2.4 p.7 | Landing page address and brand addresses | One site at warranty.researchproducts.com; no brand addresses (AprilAire, 2026-12-10, [Q-75](open-questions.md#Q-75)) |
 | §3.2, Fig. 3 p.7 | Brand picker after login | Not built: no brand on the site (AprilAire, 2026-12-10, [Q-09](open-questions.md#Q-09)) |
 | §5.1.2.1–5.1.2.6 p.53–54 | E-mail, customer type, customer # or address, name, phone | F1 steps 1–4 |
 | §5.1.2.8 p.55 | Confirmation e-mail with a registration link | F1 step 7: our activation e-mail |
@@ -590,7 +590,7 @@ Proposed: M3, then M2 for those who have not signed in after a set period. With 
 | TO-3 | Password rules: §3.1.2 or Madison Air's (PH1) p.6 | AprilAire IT confirms |
 | TO-4 | Sign the customer in straight after activation (F2 step 6)? | Yes |
 | [Q-09](open-questions.md#Q-09) | Who sees the brand picker, how long the choice lasts, what "RP Corporation" means | **Settled (AprilAire, 2026-12-10):** no brand on the site, so no picker. |
-| [Q-75](open-questions.md#Q-75) | Separate web addresses per brand | **Answered (2026-12-10):** one site on rpfilter.com. |
+| [Q-75](open-questions.md#Q-75) | Separate web addresses per brand | **Answered (2026-12-10):** one site at warranty.researchproducts.com. |
 | [Q-76](open-questions.md#Q-76) | Where a brand choice takes the user | **Settled (2026-12-10):** there is no brand choice on the site. |
 | [Q-78](open-questions.md#Q-78) | Which company sign-in holds the employees of every brand | **Answered (2026-12-10):** the company Okta. |
 | [Q-79](open-questions.md#Q-79) | The claim line brand | A Brand dropdown on the claim line is the only place a brand may appear (2026-12-10); whether it is shown is still to confirm. Proposed: prefilled from the product line. |
@@ -600,4 +600,4 @@ Proposed: M3, then M2 for those who have not signed in after a set period. With 
 | TO-6 | People with a company e-mail but no company Okta account (contractors, other Madison Air divisions) | AprilAire IT says whether they get a company account or register as customers with another address |
 | [Q-13](open-questions.md#Q-13) [Q-56](open-questions.md#Q-56) | Logistics deleted from the spec (answered); which WW 1.0 users become TSA or RP Admin | Q-56 tracked in the AprilAire Rebuild document |
 
-TO-n are technical points from this page, not yet in Warranty 2.0 Open Questions. This page replaces the earlier Warranty 2.0 Okta Sign-in and Sign-in & Access pages. Updated 2026-12-10 after AprilAire's decisions: customer accounts moved from Okta into Web Warranty, employees stay on the company Okta, and the site is one site on rpfilter.com without brands.
+TO-n are technical points from this page, not yet in Warranty 2.0 Open Questions. This page replaces the earlier Warranty 2.0 Okta Sign-in and Sign-in & Access pages. Updated 2026-12-10 after AprilAire's decisions: customer accounts moved from Okta into Web Warranty, employees stay on the company Okta, and the site is one site at warranty.researchproducts.com without brands.

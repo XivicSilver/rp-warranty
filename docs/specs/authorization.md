@@ -6,7 +6,7 @@ Web Warranty 2.0 · module 5 · spec §6 · technical
 
 The authorization is its own record in the Web Warranty database, served by the same REST API behind `/api` as the rest of the app, with React screens 5.1–5.9. This page holds the data model, the rules on submit with their locking, every flow with the calls it makes, the endpoints, the number generator, the expiry job, what the WW 1.0 code does today and how its data moves over. The plain-language version is [Warranty 2.0 Whole-unit Authorization](authorization-functional.md); session, cookies and general API security are in [Warranty 2.0 Sign-in Tech Spec](sign-in.md#api-security).
 
-Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code: aprilaire-warranty-old/Website, paths below are relative to it · Prepared 2026-11-25, updated 2026-12-10 (one site on rpfilter.com, no brand on the site) · Draft, local
+Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code: aprilaire-warranty-old/Website, paths below are relative to it · Prepared 2026-11-25, updated 2026-12-10 (one site at warranty.researchproducts.com, no brand on the site) · Draft, local
 
 1 · Decisions
 
@@ -24,7 +24,7 @@ Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW
 | A8 | An `expires_at` column, set at approval to approval + 6 months, drives a nightly expiry job (§6.8.1) p.64. Bringing one back sets a new `expires_at` ([Q-63](open-questions.md#Q-63)). | Spec column: Proposed |
 | A9 | One event row per status change (§15.3) p.101, plus events for edits, e-mails, use on a claim and comments, all on the authorization timeline. | Spec extra events: Proposed |
 | A10 | Model and build date come from the Serial Number Birth Certificate table, disposition from AS400 `RPCLIB/SERNUMDSP`. Both are looked up when the serial is entered and stored on the row as they were at that moment (§6.2.2, §6.2.7–8) p.59. | Spec stored copy: Proposed |
-| A11 | Each authorization stores the Brand of its model in the Parts Authorized for Warranty table (§13.5.1.1) p.94, as data shown in the lookup. There is one site on rpfilter.com with one look and one e-mail sender, so the brand picks no template or sender, and it never limits who sees the row ([Q-74](open-questions.md#Q-74); AprilAire, 2026-12-10). | Proposed |
+| A11 | Each authorization stores the Brand of its model in the Parts Authorized for Warranty table (§13.5.1.1) p.94, as data shown in the lookup. There is one site at warranty.researchproducts.com with one look and one e-mail sender, so the brand picks no template or sender, and it never limits who sees the row ([Q-74](open-questions.md#Q-74); AprilAire, 2026-12-10). | Proposed |
 | A12 | Only TS, TSA, BSM, BSMA and RP Admin may call `/api/authorizations/*`. The claim API tells everyone else only whether a number was found and what it is, never the customer e-mail or address. | Spec claim side: Proposed |
 | A13 | Every WW 1.0 pre-authorization is imported with its number unchanged (§6.5.4) p.62; section 11. | Spec |
 

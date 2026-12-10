@@ -30,7 +30,7 @@ Valid for
 
 No claim within 6 months: Void. Tech support can bring it back (§6.8) p.64.
 
-Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code read for comparison · Screens 5.1–5.9 as in the Warranty 2.0 Access Matrix · Technical detail: [Warranty 2.0 Authorization Tech Spec](authorization.md) · Prepared 2026-11-25, updated 2026-12-07 with AprilAire's answers and 2026-12-10 (one site on rpfilter.com, no brand on the site)
+Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code read for comparison · Screens 5.1–5.9 as in the Warranty 2.0 Access Matrix · Technical detail: [Warranty 2.0 Authorization Tech Spec](authorization.md) · Prepared 2026-11-25, updated 2026-12-07 with AprilAire's answers and 2026-12-10 (one site at warranty.researchproducts.com, no brand on the site)
 
 1 · The big picture
 
@@ -56,7 +56,7 @@ RP Admin can do everything (§4.2.11.1) p.51. Installers, engineering, receiving
 | Bring back an expired authorization | ● | ● | – | [Q-35](open-questions.md#Q-35) | ● | §6.8.2.1 p.64 |
 | Sent straight to the form when their claim line has none | ● | ● | [Q-27](open-questions.md#Q-27) | [Q-27](open-questions.md#Q-27) | ● | §7.2.9.8.4 p.72 |
 
-Only the access group and the customer numbers decide which authorizations a user sees. There is one site on rpfilter.com and no brand on it ([Q-74](open-questions.md#Q-74); AprilAire, 2026-12-10).
+Only the access group and the customer numbers decide which authorizations a user sees. There is one site at warranty.researchproducts.com and no brand on it ([Q-74](open-questions.md#Q-74); AprilAire, 2026-12-10).
 
 3 · Filling in the request
 

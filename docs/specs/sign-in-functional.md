@@ -4,7 +4,7 @@ Web Warranty 2.0 · sign-in and registration
 
 # How customers and employees register and sign in
 
-Everyone starts on the Warranty website, one site on rpfilter.com, with their e-mail address. **Customers** have a Web Warranty account: their e-mail is the user name and Web Warranty keeps their password itself. **Employees** use the company Okta sign-in they already know from other company apps (§3.1.1) p.6. Both decided by AprilAire on 2026-12-10.
+Everyone starts on the Warranty website, one site at warranty.researchproducts.com, with their e-mail address. **Customers** have a Web Warranty account: their e-mail is the user name and Web Warranty keeps their password itself. **Employees** use the company Okta sign-in they already know from other company apps (§3.1.1) p.6. Both decided by AprilAire on 2026-12-10.
 
 Details in [Warranty 2.0 Sign-in Tech Spec](sign-in.md) · updated 2026-12-10 · Draft
 
@@ -20,7 +20,7 @@ The first page asks only for the e-mail. Company addresses (aprilaire.com, resea
 
 1 · Everyone
 
-warranty site · rpfilter.com
+warranty site · warranty.researchproducts.com
 
 Web Warranty
 
@@ -36,7 +36,7 @@ Employees: use your company e-mail; you continue to the company Okta.
 
 2a · Customer address
 
-warranty site · rpfilter.com
+warranty site · warranty.researchproducts.com
 
 Web Warranty
 
@@ -79,7 +79,7 @@ The page employees already use for other company apps. Skipped when they are alr
 
 ### One address
 
-Web Warranty is one site on rpfilter.com, the same for every customer and employee (AprilAire, 2026-12-10). There are no brand portals, no brand logos to pick from and no brand asked at or after sign-in ([Q-75](open-questions.md#Q-75), [Q-76](open-questions.md#Q-76), [Q-09](open-questions.md#Q-09)).
+Web Warranty is one site at warranty.researchproducts.com, the same for every customer and employee (AprilAire, 2026-12-10). There are no brand portals, no brand logos to pick from and no brand asked at or after sign-in ([Q-75](open-questions.md#Q-75), [Q-76](open-questions.md#Q-76), [Q-09](open-questions.md#Q-09)).
 
 ### One account per person
 
@@ -155,7 +155,7 @@ A3 · Sign in
 
    Code, if 2-step is on
 
-   By e-mail or from an authenticator app (§3.1.3) p.6.
+   By e-mail (§3.1.3) p.6.
 
    Web Warranty creates and checks the code; an e-mail code works once, for 10 minutes. The e-mail looks like every other Warranty e-mail.
 3. PAGE
@@ -164,7 +164,7 @@ A3 · Sign in
 
    Web Warranty loads the customer's access.
 
-After 10 wrong tries Web Warranty pauses the account for 30 minutes. 2-step is optional for customers and proposed as required for Business Customer Administrators; AprilAire said to go ahead while Mike confirms ([Q-68](open-questions.md#Q-68)).
+After 10 wrong tries Web Warranty pauses the account for 30 minutes. 2-step is optional for every customer ([Q-68](open-questions.md#Q-68)).
 
 A4 · Forgot password
 

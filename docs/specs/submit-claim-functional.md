@@ -30,7 +30,7 @@ autosave
 
 Every change is saved. A claim not yet submitted waits in Saved Claims (§7.1) p.65.
 
-Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code read for comparison · Technical detail: [Warranty 2.0 Submit Claim Tech Spec](submit-claim.md) · Prepared 2026-11-26, updated 2026-12-10 (one site on rpfilter.com, brand only on the claim line)
+Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code read for comparison · Technical detail: [Warranty 2.0 Submit Claim Tech Spec](submit-claim.md) · Prepared 2026-11-26, updated 2026-12-10 (one site at warranty.researchproducts.com, brand only on the claim line)
 
 1 · The big picture
 
@@ -58,7 +58,7 @@ The access group decides how the customer number is found, and which claim type 
 
 **Credit or Part.** A Credit Claim ends in a credit to the customer's account in AS400 (§11) p.90. A Part Claim ends in a free replacement part, shipped on a no-charge order (§12) p.90. Business customers who should get parts instead of credit are listed in the Business Customers Send Parts table (§13.8) p.98. The type is set once per claim, so all its lines are of the same type.
 
-**Brand.** The site is one site on rpfilter.com with no brand of its own. The only place a brand may appear is the claim line: a Brand dropdown from the Brand table (§7.2.9.17, §13.3) p.74–75, the same for every group. AprilAire said this is the only place a brand may appear (AprilAire, 2026-12-10); whether it is shown is still to confirm ([Q-79](open-questions.md#Q-79)).
+**Brand.** The site is one site at warranty.researchproducts.com with no brand of its own. The only place a brand may appear is the claim line: a Brand dropdown from the Brand table (§7.2.9.17, §13.3) p.74–75, the same for every group. AprilAire said this is the only place a brand may appear (AprilAire, 2026-12-10); whether it is shown is still to confirm ([Q-79](open-questions.md#Q-79)).
 
 3 · The form
 

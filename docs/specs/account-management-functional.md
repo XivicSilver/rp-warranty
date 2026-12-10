@@ -44,7 +44,7 @@ Figure 8 splits users into Direct Use Customers, Group A (no one to manage) and 
 
 ## What a homeowner sees
 
-Figure 9 p.56: Contact Info, Security, Attach Receipts and, for managers, Users. The example is a homeowner on the one site, on rpfilter.com.
+Figure 9 p.56: Contact Info, Security, Attach Receipts and, for managers, Users. The example is a homeowner on the one site, at warranty.researchproducts.com.
 
 Account · Pat Lindqvist
 

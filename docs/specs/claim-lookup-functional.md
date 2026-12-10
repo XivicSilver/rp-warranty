@@ -30,7 +30,7 @@ to Excel
 
 The table on screen, as an Excel file (§9.5.1) p.87.
 
-Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code and data export read for comparison · Before this: [Warranty 2.0 Credits and Orders](credits-and-orders-functional.md) · Technical detail: [Warranty 2.0 Claim Lookup Tech Spec](claim-lookup.md) · Prepared 2026-12-02 · updated 2026-12-10: one site on rpfilter.com, no brand portals (AprilAire)
+Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code and data export read for comparison · Before this: [Warranty 2.0 Credits and Orders](credits-and-orders-functional.md) · Technical detail: [Warranty 2.0 Claim Lookup Tech Spec](claim-lookup.md) · Prepared 2026-12-02 · updated 2026-12-10: one site at warranty.researchproducts.com, no brand portals (AprilAire)
 
 1 · The big picture
 
@@ -116,7 +116,7 @@ One row per claim line: part, serial, reason, status, Return Required, RMA, due 
 
 Brand
 
-There is one site, on rpfilter.com, and no brand on it, so nothing is hidden by brand ([Q-74](open-questions.md#Q-74), settled 2026-12-10). Each claim line carries its brand, so the list can show a Brand column and filter on it.
+There is one site, at warranty.researchproducts.com, and no brand on it, so nothing is hidden by brand ([Q-74](open-questions.md#Q-74), settled 2026-12-10). Each claim line carries its brand, so the list can show a Brand column and filter on it.
 
 Buttons on a row
 

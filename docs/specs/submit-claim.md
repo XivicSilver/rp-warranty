@@ -20,7 +20,7 @@ Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW
 | C4 | Autosave (§7.1.4) p.65: the form sends a `PATCH` 600 ms after the last change and on blur, with the row version; a stale version gets `409` and the form reloads. Two tabs on one claim cannot overwrite each other. | Spec method: Proposed |
 | C5 | The header stores customer number, ship-to number and a copy of the address as chosen. Customers get the number from their account (§7.2.2) p.66; employees search the ERP ship-to table, earlier claims and product registration (§7.2.3.1) p.67. | Spec copy: Proposed |
 | C6 | Claim type is computed by the API, never trusted from the browser: chosen by TS, TSA, BSM, BSMA and RP Admin; otherwise Part Claim for DUC and for BC/BCA on the Send Parts table (§13.8, matched on customer number + ZIP of the chosen address), Credit Claim for other BC/BCA (§7.2.8) p.67–71. FSS: [Q-21](open-questions.md#Q-21). | Spec RP Admin, ZIP: Our reading |
-| C7 | Each line has a Brand dropdown listing the §13.3 Brand Table, the same for every group (§7.2.9.17) p.74–75. There is one site on rpfilter.com and no brand portal, so no rule depends on a portal or fixes the brand to AprilAire; AprilAire said the line is the only place a brand may appear (AprilAire, 2026-12-10), and whether the dropdown is shown is still to confirm ([Q-79](open-questions.md#Q-79)). The brand is filled in from the product line's brand (§13.4.1.1) when the product line is picked first; a chosen brand filters the Product Line and Model lists. The API accepts the posted brand only if it is in the Brand Table and matches the product line. | Spec prefill and filter: Proposed |
+| C7 | Each line has a Brand dropdown listing the §13.3 Brand Table, the same for every group (§7.2.9.17) p.74–75. There is one site at warranty.researchproducts.com and no brand portal, so no rule depends on a portal or fixes the brand to AprilAire; AprilAire said the line is the only place a brand may appear (AprilAire, 2026-12-10), and whether the dropdown is shown is still to confirm ([Q-79](open-questions.md#Q-79)). The brand is filled in from the product line's brand (§13.4.1.1) when the product line is picked first; a chosen brand filters the Product Line and Model lists. The API accepts the posted brand only if it is in the Brand Table and matches the product line. | Spec prefill and filter: Proposed |
 | C8 | "Whole unit" is a stored flag on the line: part number = model number (§7.2.9.6.1.2) p.72. Every rule that says whole unit reads the flag. | Our reading |
 | C9 | When the serial is entered, one call returns the Birth Certificate data (model, sub-series, build date), the Not Eligible match, the authorization found and earlier claims on the serial. The answers are stored on the line as they were at that moment, with their source. | Proposed |
 | C10 | A line that needs authorization also needs a serial, even when the model is not on the Serial Number Required table, since the authorization is found by serial (§7.2.9.8.3) p.72. | Our reading |
@@ -162,7 +162,7 @@ S1
 
 ### A business customer starts a claim
 
-Signed in on the site (rpfilter.com) with one customer number
+Signed in on the site (warranty.researchproducts.com) with one customer number
 
 1. user
 

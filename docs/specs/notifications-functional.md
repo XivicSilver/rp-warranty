@@ -4,7 +4,7 @@ Web Warranty 2.0 · module 12 · spec §14
 
 # User notifications: notices at login, and the serial-number reminder
 
-When someone logs into Web Warranty, a window can show them notices written by AprilAire staff. There is one site, on rpfilter.com, so every notice is for that one site; it can be aimed at customers or employees. The same window lists the products that need a serial number on warranty claims, starting from a date. It shows those that started in the last 3 months and those that start in the next 6. Choosing such a model on a claim shows its date again. An administrator can change the standard text of that list (§14) p.99.
+When someone logs into Web Warranty, a window can show them notices written by AprilAire staff. There is one site, at warranty.researchproducts.com, so every notice is for that one site; it can be aimed at customers or employees. The same window lists the products that need a serial number on warranty claims, starting from a date. It shows those that started in the last 3 months and those that start in the next 6. Choosing such a model on a claim shows its date again. An administrator can change the standard text of that list (§14) p.99.
 
 When
 
@@ -16,7 +16,7 @@ Where
 
 one site
 
-The spec sets notices per brand portal (§14.1.2) p.99; with one site on rpfilter.com there are no portals (AprilAire, 2026-12-10).
+The spec sets notices per brand portal (§14.1.2) p.99; with one site at warranty.researchproducts.com there are no portals (AprilAire, 2026-12-10).
 
 Serial-number list
 
@@ -30,7 +30,7 @@ when the model is chosen
 
 A popup shows the date the serial number is needed from (§14.2.5) p.99.
 
-Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code and data export read for comparison · Before this: [Warranty 2.0 Reference Data](reference-data-functional.md) · Technical detail: [Warranty 2.0 User Notifications Tech Spec](notifications.md) · Prepared 2026-12-03 · updated 2026-12-10: one site on rpfilter.com, no brand portals (AprilAire)
+Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code and data export read for comparison · Before this: [Warranty 2.0 Reference Data](reference-data-functional.md) · Technical detail: [Warranty 2.0 User Notifications Tech Spec](notifications.md) · Prepared 2026-12-03 · updated 2026-12-10: one site at warranty.researchproducts.com, no brand portals (AprilAire)
 
 1 · The big picture
 
@@ -46,7 +46,7 @@ Notices are written by staff on the notifications screen. The serial-number list
 
 An example for 3 December 2026. First the notices staff wrote, then the serial-number list with the four columns the spec asks for: brand, product line, model and effective date (§14.2.3.3) p.99.
 
-Web Warranty · rpfilter.com
+Web Warranty · warranty.researchproducts.com
 
 Business customer · after login
 
@@ -105,7 +105,7 @@ The dates are counted in US Central time, like every other date in Web Warranty.
 
 ## No brand portals: one list for everyone
 
-The spec lets each brand portal show its own notices and products (§14.1.2, §14.2.3.2) p.99. AprilAire decided on 2026-12-10 that Web Warranty is one site on rpfilter.com, with no brand on the site, so those portal rules fall away.
+The spec lets each brand portal show its own notices and products (§14.1.2, §14.2.3.2) p.99. AprilAire decided on 2026-12-10 that Web Warranty is one site at warranty.researchproducts.com, with no brand on the site, so those portal rules fall away.
 
 | Part of the window | What shows | Spec |
 | --- | --- | --- |

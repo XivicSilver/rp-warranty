@@ -30,7 +30,7 @@ out and back in
 
 Export with filters, edit in Excel, import new rows or changes, with checks before saving (§13.1.8.4–7) p.91–92.
 
-Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code and data export read for comparison · Before this: [Warranty 2.0 Claim Lookup](claim-lookup-functional.md) · Technical detail: [Warranty 2.0 Reference Data Tech Spec](reference-data.md) · Prepared 2026-12-02 · updated 2026-12-10: one site on rpfilter.com, brand only as data (AprilAire)
+Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code and data export read for comparison · Before this: [Warranty 2.0 Claim Lookup](claim-lookup-functional.md) · Technical detail: [Warranty 2.0 Reference Data Tech Spec](reference-data.md) · Prepared 2026-12-02 · updated 2026-12-10: one site at warranty.researchproducts.com, brand only as data (AprilAire)
 
 1 · The big picture
 
@@ -48,7 +48,7 @@ Solid lines: the table decides something. Dashed: the table fills a dropdown. Ea
 
 | Table | One row says | Must be unique | First load |
 | --- | --- | --- | --- |
-| Brand (§13.3) | A brand of the products: AprilAire, Santa Fe, EWC, RP Filter. Only data for product lines, parts and claim lines: the site itself has no brand (one site on rpfilter.com, AprilAire, 2026-12-10) | Brand | Typed in: 4 rows ([Q-71](open-questions.md#Q-71)) |
+| Brand (§13.3) | A brand of the products: AprilAire, Santa Fe, EWC, RP Filter. Only data for product lines, parts and claim lines: the site itself has no brand (one site at warranty.researchproducts.com, AprilAire, 2026-12-10) | Brand | Typed in: 4 rows ([Q-71](open-questions.md#Q-71)) |
 | Product line (§13.4) | A product line of a brand | Brand + product line (§13.4.1.3) | From the 17 WW 1.0 product categories |
 | Parts authorized (§13.5) | A part covered for a model: name, status, replacement if obsolete, return required with dates, who asked, authorization required | Brand + line + model + part | From the 700 WW 1.0 parts; models must be added ([Q-48](open-questions.md#Q-48), [Q-136](open-questions.md#Q-136)) |
 | Reason code (§13.2) | A reason that may be picked for a model + part | Model + part + reason | From WW 1.0's 52 reason lists ([Q-29](open-questions.md#Q-29)) |

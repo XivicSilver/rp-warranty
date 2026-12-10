@@ -14,7 +14,7 @@ Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW
 
 | # | Decision | Status |
 | --- | --- | --- |
-| HM1 | Home is the page after every sign-in (§3.3.1) p.8. There is no brand choice before it: one site on rpfilter.com with no brand on it (AprilAire, 2026-12-10). The login notices of module 12 open over Home once it has loaded. | Spec |
+| HM1 | Home is the page after every sign-in (§3.3.1) p.8. There is no brand choice before it: one site at warranty.researchproducts.com with no brand on it (AprilAire, 2026-12-10). The login notices of module 12 open over Home once it has loaded. | Spec |
 | HM2 | One React route `/` with two layouts, external and internal (Figure 5) p.8. The layout follows `session.is_internal`, never the web address. | Spec detail: Proposed |
 | HM3 | The menu is built from permissions (§3.3.2) p.8. `GET /api/me` returns the user, the access group, the support contact, the permission list and the menu items in order. React draws only what it receives. | Spec detail: Proposed |
 | HM4 | Permissions are a fixed catalogue in code, mapped to access groups in table `access_group_permission`, seeded from §4 and §5.3.6. Every endpoint declares the permission it needs and the API checks it on each call. A change to the mapping is a release, not a screen. | Proposed |
@@ -27,7 +27,7 @@ Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW
 | HM11 | Back to the page asked for: when sign-in starts from a link, the app path is kept and opened after sign-in if the user may open it; otherwise Home with a message ([Q-158](open-questions.md#Q-158)). Only relative paths of the app's own routes are accepted. | Proposed |
 | HM12 | No access group (for example "Logistics", [Q-13](open-questions.md#Q-13)): an empty permission list, Home with no items and the support contact. | Proposed |
 | HM13 | A manager role waiting for approval ([Q-12](open-questions.md#Q-12)): the permissions of the basic group of that area, plus a `pending_group` field that React shows as a banner. After approval the new session ID and the new menu come with the next request (Sign-in, session rules). | Proposed |
-| HM14 | One look for every user: the site name, the support phone 800-334-6011 and the one support e-mail ([Q-71](open-questions.md#Q-71)) come from configuration. No brand logo, no brand switch and no brand in the session: one site on rpfilter.com (AprilAire, 2026-12-10). | Spec detail: Proposed |
+| HM14 | One look for every user: the site name, the support phone 800-334-6011 and the one support e-mail ([Q-71](open-questions.md#Q-71)) come from configuration. No brand logo, no brand switch and no brand in the session: one site at warranty.researchproducts.com (AprilAire, 2026-12-10). | Spec detail: Proposed |
 | HM15 | Speed: two calls to draw Home, `/api/me` and `/api/home`, each under 200 ms. The counts run as indexed `count(*)` queries, one per list the group sees; no cache, so a count is never stale after an action. | Proposed |
 | HM16 | Accessibility and phones: a `nav` landmark with a skip link, menu items as links, counts written as text ("3 waiting"), a "Menu" button below 760 px. Works at 400 px. | Proposed |
 

@@ -33,7 +33,7 @@ Across all modules:
 
 ## Decisions that apply everywhere (AprilAire, 2026-12-10)
 
-- **One site on rpfilter.com, with no brand on it.** There are no brand logos, no brand choice and no brand-specific look, e-mail sender or support contact. Only the access group and the customer numbers decide what a user sees.
+- **One site at warranty.researchproducts.com, with no brand on it.** There are no brand logos, no brand choice and no brand-specific look, e-mail sender or support contact. Only the access group and the customer numbers decide what a user sees.
 - **Customers have Web Warranty accounts.** The user name is their e-mail address. Web Warranty stores the password (Argon2id hash), checks it, sends every e-mail and runs 2-step sign-in. No customer is in Okta.
 - **Employees sign in with the company Okta.** They have no registration form and no Web Warranty password.
 - **The claim line is the only place a brand may appear.** It is a Brand dropdown filled in from the product line (§7.2.9.17). Whether it is shown at all is still open (Q-79).

@@ -305,7 +305,7 @@ Comments are never shown to customers, on any screen or e-mail ([Q-150](open-que
 | Add a comment | – | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Hide a comment, with a reason | – | – | – | – | – | P |
 
-The spec says "Internal Users as defined in section 4.2" (§15.1.1) p.100, which covers every employee group. None of the group sections in §4.2 mentions the timeline, so we read it as every internal group that can open the claim or the authorization ([Q-151](open-questions.md#Q-151)). No brand limits which claims an employee can open: there is one site on rpfilter.com, and only the access group and customer numbers decide ([Q-74](open-questions.md#Q-74); AprilAire, 2026-12-10).
+The spec says "Internal Users as defined in section 4.2" (§15.1.1) p.100, which covers every employee group. None of the group sections in §4.2 mentions the timeline, so we read it as every internal group that can open the claim or the authorization ([Q-151](open-questions.md#Q-151)). No brand limits which claims an employee can open: there is one site at warranty.researchproducts.com, and only the access group and customer numbers decide ([Q-74](open-questions.md#Q-74); AprilAire, 2026-12-10).
 
 7 · Claims that come from WW 1.0
 

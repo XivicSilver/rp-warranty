@@ -14,7 +14,7 @@ Page refs **p.N = PDF page N** (printed footer page = N − 4)
 
 Each question quotes the section and page it comes from, says why it matters for the build, and gives the assumption we will work with until you answer. If the assumption is right, a short "Confirmed" is enough.
 
-AprilAire's answers of 2026-12-07 are shown under each question, with how we apply them. On 2026-12-10 AprilAire decided: customers have their own Web Warranty accounts (no Okta), employees use Okta, and everything is one site on rpfilter.com with no brand, except possibly a brand dropdown on the claim line; the affected answers show that update. A few answers raise a short follow-up question; filter on Status → Follow-up to see them.
+AprilAire's answers of 2026-12-07 are shown under each question, with how we apply them. On 2026-12-10 AprilAire decided: customers have their own Web Warranty accounts (no Okta), employees use Okta, and everything is one site at warranty.researchproducts.com with no brand, except possibly a brand dropdown on the claim line; the affected answers show that update. A few answers raise a short follow-up question; filter on Status → Follow-up to see them.
 
 <a id="strip"></a>
 166
@@ -252,7 +252,7 @@ N/a answered above.<br>1. One Site<br>2. Multiple Brand Logos<br>3. Need the mee
 No brand on the site.
 
 **How we apply it**
-There is no brand picker, nothing to remember after sign-in and no "RP Corporation" choice: One site on rpfilter.com, with no brand on it: no brand logos, no brand choice, one look, one e-mail sender, one support contact.
+There is no brand picker, nothing to remember after sign-in and no "RP Corporation" choice: One site at warranty.researchproducts.com, with no brand on it: no brand logos, no brand choice, one look, one e-mail sender, one support contact.
 
 <a id="Q-10"></a>
 Q-10
@@ -378,7 +378,7 @@ Perhaps Research Products or AprilAire - requires discussion with Branding<br>1.
 All of Web Warranty 2.0 is on rpfilter.com; there is no brand any more.
 
 **How we apply it**
-One site on rpfilter.com, with no brand on it: no brand logos, no brand choice, one look, one e-mail sender, one support contact. Warranty.AprilAire.com, Warranty.ResearchProducts.com and per-brand subdomains are dropped; the exact address on rpfilter.com is still to be set.
+One site, with no brand on it: no brand logos, no brand choice, one look, one e-mail sender, one support contact. The address is warranty.researchproducts.com, the landing page address of §3.2.4 (set 2026-12-10). Warranty.AprilAire.com, Warranty.RPFilter.com and per-brand subdomains are dropped.
 
 <a id="Q-76"></a>
 Q-76
@@ -779,7 +779,7 @@ AprilAire answer, 2026-12-07
 MIke to confirm if 2FA is a requirement but move forward with 2FA
 
 **How we apply it**
-2-step verification is built as proposed (optional for customers, required for Business Customer Administrators; e-mail code or authenticator app) until Mike confirms.
+2-step verification is built as optional for every customer, Business Customer Administrators included, with a code by e-mail (decided 2026-12-10), until Mike confirms.
 
 <a id="Q-69"></a>
 Q-69

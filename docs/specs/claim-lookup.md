@@ -6,7 +6,7 @@ Web Warranty 2.0 · module 10 · spec §9.1–9.5 · technical
 
 The list reads one search table, `claim_line_search`, with one row per claim line. Every claim write in the other modules updates it in the same transaction. The scope of the session is applied in SQL, and the columns a user may see are picked on the server, the same way for the list, the claim view and the export. Text filters use trigram indexes, so "contains" stays fast on ten years of claims. Small exports stream straight back as Excel; large ones run in a worker. This page holds the decisions, the components, the tables, the query and export code, the flows, the endpoints, what the WW 1.0 code does today and how its claims enter the search. The plain-language version is [Warranty 2.0 Claim Lookup](claim-lookup-functional.md). The claim view's line details come from the [Claim Processing](claim-processing.md), [Returns](returns.md) and [Credits and Orders](credits-and-orders.md) tech specs.
 
-Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code: aprilaire-warranty-old/Website, paths below are relative to it · Prepared 2026-12-02 · updated 2026-12-10: one site on rpfilter.com, no brand portals (AprilAire) · Draft, local
+Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW 1.0 code: aprilaire-warranty-old/Website, paths below are relative to it · Prepared 2026-12-02 · updated 2026-12-10: one site at warranty.researchproducts.com, no brand portals (AprilAire) · Draft, local
 
 1 · Decisions
 
@@ -14,7 +14,7 @@ Source: AprilAire Warranty System Specification Rev. 1.2 · p.N = PDF page · WW
 
 | # | Decision | Status |
 | --- | --- | --- |
-| LD1 | Scope is a SQL condition built from the session, never from the request. External users: `customer_number = ANY(session.customer_numbers)`, every submitter included, so a business customer sees colleagues' claims of the same customer number (§9.1.1, §9.4.1) p.81, 86. Internal users: no condition (§9.1.2). No brand narrows it: one site on rpfilter.com, no brand on the site ([Q-74](open-questions.md#Q-74), AprilAire, 2026-12-10). | Spec |
+| LD1 | Scope is a SQL condition built from the session, never from the request. External users: `customer_number = ANY(session.customer_numbers)`, every submitter included, so a business customer sees colleagues' claims of the same customer number (§9.1.1, §9.4.1) p.81, 86. Internal users: no condition (§9.1.2). No brand narrows it: one site at warranty.researchproducts.com, no brand on the site ([Q-74](open-questions.md#Q-74), AprilAire, 2026-12-10). | Spec |
 | LD2 | Unsubmitted claims appear to the user who created them, to the BCA of the same customer number and to internal users, who find them with the Submitted / Unsubmitted filter (§9.3.1.15, §9.4.13) p.86–87. Other users of the customer number do not see someone else's draft. | Proposed |
 | LD3 | One list endpoint, two views: `summary`, one row per claim, the default (Figure 19, "**") p.80, and `detailed`, one row per line, the "Detailed tabular view" Receiving works from (§9.7.3.4) p.88. | Spec |
 | LD4 | Summary columns: the four of §9.1.3 p.81 (claim number, debit memo, claim date, submitter name) plus customer number, customer name (internal only), brand, number of lines, claim status and last change. See [Q-131](open-questions.md#Q-131). | Spec extra: Proposed |
