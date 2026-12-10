@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 608" role="img" aria-label="The browser reaches only Web Warranty and Okta; only Symfony reaches data and AS400" font-family="Segoe UI, Arial, sans-serif" font-size="13"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a93a0"/></marker></defs><rect width="760" height="608" fill="#ffffff"/>
+<text x="24" y="30" font-size="15" font-weight="600" fill="#1f2937">The browser reaches only Web Warranty and Okta; only Symfony reaches data and AS400</text>
+<rect x="216" y="72" width="296" height="288" rx="8" fill="#f3f5f8" stroke="#8a93a0" stroke-width="1.25"/>
+<g fill="none" stroke="#8a93a0" stroke-width="1.25"><path d="M108 104V60H648V80" marker-end="url(#a)"/><path d="M192 128H232" marker-end="url(#a)"/><path d="M192 160H204V220H232" marker-end="url(#a)"/><path d="M108 216V176" marker-end="url(#a)"/><path d="M496 236H560" marker-end="url(#a)"/><path d="M528 108V236"/><path d="M528 108H560" marker-end="url(#a)"/><path d="M528 176H560" marker-end="url(#a)"/><path d="M496 312H560" marker-end="url(#a)"/><path d="M544 252V500"/><path d="M544 252H560" marker-end="url(#a)"/><path d="M544 372H560" marker-end="url(#a)"/><path d="M544 432H560" marker-end="url(#a)"/><path d="M544 500H560" marker-end="url(#a)"/><path d="M648 528V544" marker-end="url(#a)"/><path d="M364 360V392" marker-end="url(#a)"/><path d="M192 420H232" marker-end="url(#a)"/></g>
+<text x="376" y="52" text-anchor="middle" font-size="11.5" fill="#5b6472">employee sign-in only, OIDC redirect</text>
+<text x="232" y="96" text-anchor="start" font-weight="600" fill="#1f2937">AWS: WAF, load balancer, ECS Fargate</text>
+<text x="374" y="380" text-anchor="start" font-size="11.5" fill="#5b6472">JSON logs</text>
+<rect x="24" y="104" width="168" height="72" rx="8" fill="#e8effd" stroke="#2563eb" stroke-width="2"/>
+<text x="108" y="128" text-anchor="middle" font-weight="600" fill="#1f2937">Browser</text>
+<text x="108" y="144" text-anchor="middle" font-size="11.5" fill="#1f2937">React app</text>
+<text x="108" y="160" text-anchor="middle" font-size="11.5" fill="#5b6472">no tokens in storage</text>
+<rect x="24" y="216" width="168" height="72" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="108" y="240" text-anchor="middle" font-weight="600" fill="#1f2937">Orval, build time</text>
+<text x="108" y="256" text-anchor="middle" font-size="11.5" fill="#5b6472">reads openapi.yaml</text>
+<text x="108" y="272" text-anchor="middle" font-size="11.5" fill="#5b6472">hooks, types, Zod, MSW</text>
+<rect x="24" y="384" width="168" height="72" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="108" y="408" text-anchor="middle" font-weight="600" fill="#1f2937">AI agent</text>
+<text x="108" y="424" text-anchor="middle" font-size="11.5" fill="#5b6472">CloudWatch MCP server</text>
+<text x="108" y="440" text-anchor="middle" font-size="11.5" fill="#5b6472">read-only role</text>
+<rect x="232" y="112" width="264" height="56" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="364" y="136" text-anchor="middle" font-weight="600" fill="#1f2937">Nginx container at /</text>
+<text x="364" y="152" text-anchor="middle" font-size="11.5" fill="#5b6472">built app, CSP headers, non-root</text>
+<rect x="232" y="184" width="264" height="72" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="364" y="208" text-anchor="middle" font-weight="600" fill="#1f2937">Symfony API at /api/v1, PHP-FPM</text>
+<text x="364" y="224" text-anchor="middle" font-size="11.5" fill="#5b6472">sign-in, sessions, voters, audit</text>
+<text x="364" y="240" text-anchor="middle" font-size="11.5" fill="#5b6472">CSRF check on every change</text>
+<rect x="232" y="272" width="264" height="72" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="364" y="296" text-anchor="middle" font-weight="600" fill="#1f2937">Worker, same image</text>
+<text x="364" y="312" text-anchor="middle" font-size="11.5" fill="#5b6472">outbox jobs: AS400, e-mails, labels</text>
+<text x="364" y="328" text-anchor="middle" font-size="11.5" fill="#5b6472">scheduled jobs, one lock each</text>
+<rect x="232" y="392" width="264" height="56" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="364" y="416" text-anchor="middle" font-weight="600" fill="#1f2937">CloudWatch Logs</text>
+<text x="364" y="432" text-anchor="middle" font-size="11.5" fill="#5b6472">12 months, alarms</text>
+<rect x="560" y="80" width="176" height="56" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="648" y="104" text-anchor="middle" font-weight="600" fill="#1f2937">Okta</text>
+<text x="648" y="120" text-anchor="middle" font-size="11.5" fill="#5b6472">employees, every role</text>
+<rect x="560" y="148" width="176" height="56" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="648" y="172" text-anchor="middle" font-weight="600" fill="#1f2937">S3 + GuardDuty</text>
+<text x="648" y="188" text-anchor="middle" font-size="11.5" fill="#5b6472">attachments, scanned</text>
+<rect x="560" y="216" width="176" height="56" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="648" y="240" text-anchor="middle" font-weight="600" fill="#1f2937">RDS PostgreSQL</text>
+<text x="648" y="256" text-anchor="middle" font-size="11.5" fill="#5b6472">data, sessions, outbox</text>
+<rect x="560" y="284" width="176" height="56" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="648" y="308" text-anchor="middle" font-weight="600" fill="#1f2937">Amazon SES</text>
+<text x="648" y="324" text-anchor="middle" font-size="11.5" fill="#5b6472">every e-mail, one sender</text>
+<rect x="560" y="352" width="176" height="40" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="648" y="376" text-anchor="middle" fill="#1f2937">Carrier label API</text>
+<rect x="560" y="404" width="176" height="56" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="648" y="428" text-anchor="middle" font-weight="600" fill="#1f2937">AS400 queue (SQS)</text>
+<text x="648" y="444" text-anchor="middle" font-size="11.5" fill="#5b6472">retries, failure queue</text>
+<rect x="560" y="472" width="176" height="56" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="648" y="496" text-anchor="middle" font-weight="600" fill="#1f2937">Madison middleware</text>
+<text x="648" y="512" text-anchor="middle" font-size="11.5" fill="#5b6472">in the DMZ, over mTLS</text>
+<rect x="560" y="544" width="176" height="40" rx="8" fill="#ffffff" stroke="#8a93a0" stroke-width="1.25"/>
+<text x="648" y="568" text-anchor="middle" fill="#1f2937">AS400 (WarrantyAS400)</text>
+</svg>
