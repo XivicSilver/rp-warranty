@@ -2,6 +2,26 @@
 
 `.agents/skills/` is the single copy; `.claude/skills/` is the same files for Claude Code. Change a skill here, then copy it there.
 
+## Ours
+
+Written from [the engineering plan](../../docs/engineering-plan.md). Start with `feature-development`: it says when to use the others.
+
+| Skill | What it is for |
+| --- | --- |
+| `feature-development` | Builds one section of a spec from end to end; the form and grid patterns |
+| `api-contract-first` | Changes `contracts/openapi.yaml` before any code |
+| `react-architecture` | Where code and state go in the web app |
+| `symfony-architecture` | Where code goes in the API and the worker |
+| `authentication` | Sign-in, sessions, CSRF and permissions |
+| `architecture-review` | Checks a change against the folder and layer rules, and explains a failed check |
+| `security-checklist` | The security check of one change |
+| `pull-request` | Runs the gates, reviews the diff and writes the pull request |
+
+- The plan calls the last two `security-review` and `code-review`. A project skill replaces the one Claude Code ships under the same name, and the plan runs those two after ours, so ours have other names.
+- None has been tested yet: the plan trusts a skill only after its tasks in `agent-evals/` pass.
+
+## Public
+
 Public skills, copied at a fixed commit. None is installed as a plugin, and none fetches anything at run time.
 
 | Skill | Source | Commit | Licence | What we changed |

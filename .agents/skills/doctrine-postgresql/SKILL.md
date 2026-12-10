@@ -23,7 +23,7 @@ license: MIT
 - Records people edit carry `#[ORM\Version]`; it is the value behind `If-Match`, and a mismatch answers 412.
 - "Only one of these may exist" is a unique constraint, never a check followed by an insert.
 - After a failed flush PostgreSQL has aborted the transaction and Doctrine has closed the EntityManager. Let the request end with an error; do not retry the flush.
-- No HTTP call, e-mail or queue message inside a transaction: write an outbox row instead.
+- No HTTP call, e-mail or SQS message inside a transaction: dispatch a Messenger message on the PostgreSQL transport, or write an outbox row for AS400.
 
 **Queries.**
 - Lazy by default, never `fetch: 'EAGER'`. Fetch-join what the use case reads.
